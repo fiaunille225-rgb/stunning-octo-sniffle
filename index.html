@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Amazing World of Probability!</title>
+<meta name="claude:search" content="Game pembelajaran matematika interaktif berbahasa Indonesia tentang peluang kejadian majemuk untuk kelas XII SMA. Pemain membaca materi, melihat contoh, lalu menjawab 50 soal pilihan ganda A-E dalam empat level dengan skor otomatis, scoreboard, kunci jawaban dan pembahasan. Tampilan kartun ceria berwarna biru langit, kuning, pink, lavender dan krem dengan karakter orisinal. Mirip game kuis petualangan atau quiz game edukasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#8ED3F7;--sky2:#C6EBFC;--butter:#FFE680;--pink:#FFB9D6;--lav:#CDBBF5;--cream:#FFF7E3;--ink:#2F2A57;--ink2:#5B5588;--mint:#A8EBC8;--coral:#FFB3B8;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.5;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,var(--cream) 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Baloo 2","Trebuchet MS","Comic Sans MS",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--lav);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#decor .d{position:absolute;opacity:.9;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,-14px) rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wig{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg);opacity:0}}
+#hud{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:4px solid var(--ink);padding:8px 12px}
+.hudrow{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem;margin-right:auto;white-space:nowrap}
+.pill{background:var(--butter);border:3px solid var(--ink);border-radius:999px;padding:1px 12px;font-weight:800;white-space:nowrap}
+.pill.pk{background:var(--pink)}
+.pill.bump{animation:pop .4s}
+.gbar{flex:1 1 100%;height:14px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.gbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,var(--butter) 10px 20px);transition:width .4s}
+#steps{display:flex;gap:6px;flex:1 1 100%;overflow-x:auto;padding:3px 2px 5px}
+#steps button{flex:0 0 auto;min-width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-weight:800;padding:0}
+#steps button.cur{background:var(--butter);transform:scale(1.12);box-shadow:0 3px 0 var(--ink)}
+#steps button.done{background:var(--lav)}
+#steps button:disabled{opacity:.4;cursor:not-allowed}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 14px 110px}
+.card{background:var(--cream);border:4px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:clamp(14px,3vw,26px);margin-bottom:18px;animation:pop .35s both}
+.card.sky{background:var(--sky2)}.card.pk{background:#FFE3EE}.card.lv{background:#EDE6FF}.card.bt{background:#FFF3B8}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+h2.ph{font-size:clamp(1.7rem,5vw,2.6rem);margin-bottom:4px}
+.sub{color:var(--ink2);margin:0 0 14px}
+.tag{display:inline-block;background:var(--ink);color:var(--butter);border-radius:999px;padding:2px 14px;font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:.04em;font-size:.9rem}
+.btn{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;padding:.55em 1.5em;border:4px solid var(--ink);border-radius:999px;background:var(--butter);box-shadow:0 6px 0 var(--ink);transition:transform .1s,box-shadow .1s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn.pk{background:var(--pink)}.btn.lv{background:var(--lav)}.btn.sk{background:var(--sky)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 6px 0 var(--ink)}
+.big{font-size:1.5rem;padding:.6em 2em;animation:wig 1.6s ease-in-out infinite}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);border-top:4px solid var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#bar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#bar .mid{flex:1;text-align:center;font-size:.9rem;color:var(--ink2);min-width:0}
+#bar .btn{font-size:1rem;padding:.45em 1.1em}
+.hero{text-align:center;padding:clamp(18px,4vw,36px)}
+.ribbon{display:inline-block;background:var(--pink);border:4px solid var(--ink);border-radius:12px;padding:2px 18px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(1rem,3.5vw,1.6rem);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.title{font-size:clamp(2.4rem,11vw,5.4rem);color:var(--butter);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink);margin:6px 0 4px;letter-spacing:.01em}
+.bubble{position:relative;display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 20px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.25rem;margin:8px 0 12px}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,3vw,30px);margin:10px 0;position:relative;flex-wrap:wrap}
+.ch{max-width:100%;height:auto;filter:drop-shadow(4px 5px 0 rgba(47,42,87,.25))}
+.float{animation:bob 3s ease-in-out infinite}
+.idt{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;text-align:left;max-width:460px;margin:12px auto;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:12px 18px}
+.idt b{color:var(--ink2)}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding-left:34px;position:relative;margin:7px 0}
+ul.chk li::before{content:"★";position:absolute;left:0;top:-2px;font-size:1.3rem;color:#F5B800;-webkit-text-stroke:1px var(--ink)}
+ol.st{padding-left:22px;margin:0}ol.st li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+th,td{padding:7px 10px;border:2px solid var(--ink);text-align:left}
+th{background:var(--butter);font-family:"Baloo 2",sans-serif}
+.ladder{display:grid;gap:8px}
+.ladder div{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;background:#fff;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ladder div.me{background:var(--butter);transform:scale(1.03);box-shadow:4px 4px 0 var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:3px solid var(--ink);border-radius:999px;background:#fff;padding:4px 14px;font-weight:800;font-size:.95rem}
+.chip.on{background:var(--pink);box-shadow:0 3px 0 var(--ink)}
+details.tp{background:#fff;border:4px solid var(--ink);border-radius:18px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+details.tp>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.25rem;background:var(--lav)}
+details.tp>summary::-webkit-details-marker{display:none}
+details.tp>summary::after{content:"▾";margin-left:auto}
+details.tp[open]>summary::after{content:"▴"}
+.num{background:var(--butter);border:3px solid var(--ink);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto}
+.tpb{padding:12px 16px}
+.tpb p{margin:6px 0}
+.fm{background:var(--butter);border:3px dashed var(--ink);border-radius:14px;padding:8px 14px;margin:10px 0;font-size:1.15rem;text-align:center;overflow-x:auto}
+.ex{background:#EAF7FF;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;margin:10px 0}
+.ex::before{content:"Contoh: ";font-weight:800;color:var(--ink2)}
+.note{background:#FFE3EE;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;margin:10px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .25em}
+.fr>span:last-child{padding:0 .25em}
+.step{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;margin:8px 0;animation:pop .3s both}
+.step b.n{display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin-right:6px}
+.ans{background:var(--mint);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;margin:8px 0;font-weight:800}
+.lvh{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lvh .tx{flex:1 1 240px}
+.lvh h2{font-size:clamp(1.3rem,4.5vw,2rem)}
+.qmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-weight:800}
+.lbar{height:16px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin-bottom:14px}
+.lbar i{display:block;height:100%;background:var(--sky);transition:width .4s}
+.qtext{font-size:clamp(1.05rem,3.2vw,1.3rem);margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 var(--ink);transition:transform .1s,background .15s;width:100%}
+.opt:hover{transform:translateY(-2px);background:#FFF9D6}
+.opt .let{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:var(--lav);display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800}
+.opt .otx{flex:1}
+.opt .mk{font-size:1.4rem}
+.opt.locked{pointer-events:none;box-shadow:none;transform:none;background:#fff;opacity:.85}
+.opt.right{background:var(--mint);opacity:1}
+.opt.wrong{background:var(--coral);opacity:1}
+.fb{display:flex;gap:12px;align-items:flex-start;border:4px solid var(--ink);border-radius:18px;padding:12px 14px;margin-top:16px;animation:pop .35s both}
+.fb.ok{background:var(--mint)}.fb.no{background:var(--coral)}
+.fb .tx{flex:1;min-width:0}.fb h3{font-size:1.3rem;margin-bottom:4px}
+.fb .why{background:rgba(255,255,255,.75);border-radius:12px;padding:6px 12px;margin-top:8px;font-weight:700}
+.score{text-align:center}
+.scn{font-size:clamp(3.4rem,16vw,7rem);color:var(--butter);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink);line-height:1}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:16px 0}
+.tile{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.tile b{display:block;font-family:"Baloo 2",sans-serif;font-size:2rem;line-height:1.1}
+.tile.g{background:var(--mint)}.tile.r{background:var(--coral)}.tile.y{background:var(--butter)}.tile.p{background:var(--pink)}
+.badge{display:inline-block;background:var(--lav);border:4px solid var(--ink);border-radius:18px;padding:4px 22px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(1.3rem,5vw,2rem);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+details.rv{background:#fff;border:3px solid var(--ink);border-radius:14px;margin:8px 0;overflow:hidden}
+details.rv>summary{cursor:pointer;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.rv>summary b{font-family:"Baloo 2",sans-serif}
+details.rv .in{padding:4px 14px 12px;border-top:3px dashed var(--ink)}
+.ok-t{background:var(--mint);border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-size:.85rem}
+.no-t{background:var(--coral);border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-size:.85rem}
+.ol{list-style:none;padding:0;margin:8px 0}.ol li{padding:2px 0}
+.star{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall 2.2s ease-in forwards}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+@media (max-width:520px){body{font-size:16px}.logo{display:none}#bar .mid{display:none}#bar .in{justify-content:space-between}.title{-webkit-text-stroke:7px var(--ink)}}
+
+/* ===== RESPONSIF: HP/tablet/laptop, portrait & landscape ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh}
+#hud{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top))}
+#bar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.qgrid{display:grid;gap:0 18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "o" "f"}
+.qt{grid-area:t}.qo{grid-area:o}.qf{grid-area:f}
+.stage .ch{max-width:44vw}
+@media (hover:none){.opt:hover,.btn:hover{transform:none;background:#fff}.btn:hover{background:var(--butter)}.btn.pk:hover{background:var(--pink)}.btn.lv:hover{background:var(--lav)}.btn.sk:hover{background:var(--sky)}}
+@media (min-width:1100px){main{max-width:1120px}.hudrow{max-width:1120px}#bar .in{max-width:1120px}body{font-size:18px}}
+@media (min-width:700px) and (max-width:1099px){main{max-width:900px}}
+/* landscape: soal di kiri, pilihan jawaban di kanan */
+@media (orientation:landscape) and (min-width:700px){
+ .qgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t o" "f o";grid-template-rows:auto 1fr;align-items:start}
+ .qt .qtext{margin-top:0}
+ .qf .fb{margin-top:0}
+}
+/* layar landscape pendek (HP diputar): hemat ruang vertikal */
+@media (max-height:480px){
+ #hud{position:static;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+ #steps{display:none}
+ .gbar{height:10px;flex:1 1 40%}
+ .hudrow{gap:6px}.pill{font-size:.85rem}
+ main{padding-top:10px;padding-bottom:78px}
+ #bar{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ #bar .btn{font-size:.95rem;min-height:40px;padding:.2em 1em;box-shadow:0 4px 0 var(--ink)}
+ .card{padding:10px 14px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ink)}
+ .stage .ch{width:clamp(60px,26vh,110px)!important;max-width:none}
+ .lvh .ch{width:60px!important}
+ .lvh .sub{display:none}
+ .title{font-size:clamp(1.8rem,min(9vw,15vh),4rem);-webkit-text-stroke:6px var(--ink)}
+ .hero{padding:12px}.idt{padding:6px 12px;font-size:.95rem}
+ .scn{font-size:clamp(2.6rem,22vh,5rem)}
+ .qtext{font-size:1rem;margin-bottom:8px}
+ .opt{padding:6px 10px}.opt .let{width:32px;height:32px}
+ .fb .ch{width:56px!important}
+ .big{font-size:1.2rem}
+ main>.tag{display:none}
+ .lvh{gap:8px}.lvh h2{font-size:1.05rem}.ph{font-size:1.5rem}
+ .qmeta{margin:0 0 6px}.lbar{margin-bottom:8px}
+}
+@media (max-height:480px) and (max-width:699px){#bar .mid{display:none}}
+</style>
+</head>
+<body>
+<div id="decor" aria-hidden="true"></div>
+<header id="hud">
+  <div class="hudrow">
+    <div class="logo">🎲 Probability!</div>
+    <div class="pill" id="hScore">⭐ 0</div>
+    <div class="pill pk" id="hOk">✅ 0/50</div>
+    <button class="pill" id="hMus" aria-pressed="false" title="Nyalakan atau matikan musik">🔇 Musik</button>
+    <div class="gbar" role="progressbar" aria-label="Kemajuan permainan" id="gb"><i id="gbi" style="width:0%"></i></div>
+    <div id="steps"></div>
+  </div>
+</header>
+<main id="app"></main>
+<div id="bar"><div class="in">
+  <button class="btn lv" id="bBack">⬅ BACK</button>
+  <div class="mid" id="bMid"></div>
+  <button class="btn" id="bNext">NEXT ➜</button>
+</div></div>
+
+<script>
+/* ===== DATA SOAL (semua opsi A-E, satu jawaban benar; k = indeks jawaban benar 0-4) ===== */
+const TOWN="Boingville";
+const EASY=[
+{q:"Nilai peluang suatu kejadian yang <b>pasti terjadi</b> adalah ...",o:["0","1/2","1","2","10"],k:2,e:"Kejadian pasti mencakup seluruh ruang sampel, sehingga P(A) = n(S)/n(S) = 1."},
+{q:"Himpunan semua hasil yang mungkin muncul dari suatu percobaan disebut ...",o:["ruang sampel","titik sampel","kejadian","frekuensi relatif","peluang"],k:0,e:"Ruang sampel (S) adalah himpunan semua hasil yang mungkin. Titik sampel hanya satu anggota S, sedangkan kejadian adalah himpunan bagian dari S."},
+{q:"Sebuah dadu bermata 1 sampai 6 dilempar satu kali. Banyak titik sampel pada percobaan tersebut adalah ...",o:["2","3","4","5","6"],k:4,e:"S = {1, 2, 3, 4, 5, 6}, sehingga n(S) = 6, yaitu ada 6 titik sampel."},
+{q:"Ruang sampel pada pelemparan <b>satu</b> koin (Angka = A, Gambar = G) adalah ...",o:["S = {A}","S = {A, G}","S = {AA, AG, GA, GG}","S = {AG, GA}","S = {AA, GG}"],k:1,e:"Satu koin hanya punya dua sisi: Angka dan Gambar, jadi S = {A, G}. Opsi C adalah ruang sampel untuk dua koin."},
+{q:"Dua koin dilempar bersamaan. Banyak titik sampelnya adalah ...",o:["2","3","6","4","8"],k:3,e:"Tiap koin punya 2 hasil, sehingga n(S) = 2 × 2 = 4, yaitu {AA, AG, GA, GG}."},
+{q:"Sebuah dadu dilempar satu kali. Peluang muncul mata dadu genap adalah ...",o:["1/6","1/2","1/3","2/3","5/6"],k:1,e:"A = {2, 4, 6}, n(A) = 3 dan n(S) = 6. P(A) = 3/6 = 1/2."},
+{q:"Sebuah dadu dilempar satu kali. Peluang muncul mata dadu lebih dari 4 adalah ...",o:["1/3","1/2","1/6","2/3","1/4"],k:0,e:"Mata dadu lebih dari 4: A = {5, 6}, n(A) = 2. P(A) = 2/6 = 1/3."},
+{q:"Dalam sebuah kotak terdapat 5 bola merah dan 3 bola biru. Satu bola diambil secara acak. Peluang terambil bola merah adalah ...",o:["3/8","1/2","3/5","5/8","1/8"],k:3,e:"n(S) = 5 + 3 = 8 dan n(merah) = 5. Jadi P(merah) = 5/8."},
+{q:"Dari satu set kartu bridge (52 kartu) diambil satu kartu secara acak. Peluang terambil kartu As adalah ...",o:["1/52","1/26","1/13","1/4","4/13"],k:2,e:"Dalam satu set kartu ada 4 As. P(As) = 4/52 = 1/13."},
+{q:"Pada pelemparan dua koin, kejadian “muncul tepat satu Gambar” beranggotakan titik sampel ...",o:["{AA}","{GG}","{AA, GG}","{AG, GA, GG}","{AG, GA}"],k:4,e:"Tepat satu Gambar berarti satu koin Angka dan satu koin Gambar, yaitu AG dan GA. Jadi A = {AG, GA}."},
+{q:"Manakah nilai berikut yang <b>tidak mungkin</b> menjadi nilai suatu peluang?",o:["0","1,25","0,75","1","2/5"],k:1,e:"Nilai peluang selalu berada pada 0 ≤ P ≤ 1. Nilai 1,25 lebih dari 1, sehingga tidak mungkin menjadi peluang."},
+{q:"Dua dadu dilempar bersamaan. Banyak titik sampelnya adalah ...",o:["36","12","24","18","6"],k:0,e:"Tiap dadu punya 6 hasil, sehingga n(S) = 6 × 6 = 36."},
+{q:"Sebuah bilangan diambil acak dari 1, 2, 3, ..., 10. Peluang terambil bilangan kelipatan 3 adalah ...",o:["1/3","1/5","1/10","3/10","2/5"],k:3,e:"Kelipatan 3: {3, 6, 9}, ada 3 buah. n(S) = 10. P = 3/10."},
+{q:"Tiga koin dilempar bersamaan. Peluang ketiganya menunjukkan Angka adalah ...",o:["1/2","1/3","1/4","3/8","1/8"],k:4,e:"n(S) = 2 × 2 × 2 = 8. Hanya ada 1 hasil yang diinginkan, yaitu AAA. P = 1/8."},
+{q:"Di sebuah kelas ada 12 siswa laki-laki dan 18 siswa perempuan. Seorang siswa dipilih acak sebagai ketua kelas. Peluang yang terpilih siswa perempuan adalah ...",o:["2/5","1/2","3/5","2/3","3/4"],k:2,e:"n(S) = 12 + 18 = 30. P(perempuan) = 18/30 = 3/5."}
+];
+const MED=[
+{q:"Menurut prakiraan cuaca, peluang besok turun hujan adalah 0,35. Peluang besok <b>tidak</b> turun hujan adalah ...",o:["0,35","0,65","0,55","0,45","0,75"],k:1,e:"Peluang komplemen: P(tidak hujan) = 1 − P(hujan) = 1 − 0,35 = 0,65."},
+{q:"Sebuah dadu dilempar satu kali. Peluang muncul mata dadu yang <b>bukan</b> kelipatan 3 adalah ...",o:["1/3","1/2","5/6","2/3","1/6"],k:3,e:"Kelipatan 3: {3, 6}, sehingga P = 2/6 = 1/3. Komplemennya: 1 − 1/3 = 2/3."},
+{q:"Dari satu set kartu bridge diambil satu kartu. Peluang terambil kartu King <b>atau</b> kartu Queen adalah ...",o:["2/13","1/13","1/169","4/13","1/26"],k:0,e:"Kartu tidak mungkin King sekaligus Queen (saling lepas). P = 4/52 + 4/52 = 8/52 = 2/13."},
+{q:"Dari satu set kartu bridge diambil satu kartu. Peluang terambil kartu Hati <b>atau</b> kartu As adalah ...",o:["1/4","17/52","1/13","3/13","4/13"],k:4,e:"P(Hati) = 13/52, P(As) = 4/52, P(Hati ∩ As) = 1/52 (As Hati). P(Hati ∪ As) = 13/52 + 4/52 − 1/52 = 16/52 = 4/13."},
+{q:"Sebuah dadu dilempar satu kali. Kejadian A = muncul mata dadu ganjil dan B = muncul mata dadu prima. Peluang kejadian A <b>atau</b> B adalah ...",o:["1/2","5/6","2/3","1/3","1"],k:2,e:"A = {1, 3, 5}, B = {2, 3, 5}, A ∩ B = {3, 5}. P(A ∪ B) = 3/6 + 3/6 − 2/6 = 4/6 = 2/3."},
+{q:"Sebuah kotak berisi 4 bola merah, 5 bola putih, dan 6 bola hijau. Satu bola diambil acak. Peluang terambil bola yang <b>bukan</b> putih adalah ...",o:["2/3","1/3","4/15","2/5","11/15"],k:0,e:"n(S) = 15 dan P(putih) = 5/15 = 1/3. P(bukan putih) = 1 − 1/3 = 2/3 (sama dengan (4 + 6)/15)."},
+{q:"Dalam suatu undian, peluang memperoleh hadiah sepeda adalah 0,05 dan peluang memperoleh hadiah kipas angin adalah 0,15. Kedua hadiah tidak mungkin diperoleh bersamaan. Peluang seorang peserta memperoleh sepeda <b>atau</b> kipas angin adalah ...",o:["0,0075","0,10","0,20","0,25","0,80"],k:2,e:"Kejadian saling lepas, sehingga P = 0,05 + 0,15 = 0,20."},
+{q:"Di sebuah sekolah, peluang seorang siswa menyukai basket 0,5; menyukai voli 0,4; dan menyukai keduanya 0,2. Peluang seorang siswa yang dipilih acak <b>tidak</b> menyukai basket maupun voli adalah ...",o:["0,1","0,2","0,4","0,6","0,3"],k:4,e:"P(basket ∪ voli) = 0,5 + 0,4 − 0,2 = 0,7. Tidak suka keduanya = 1 − 0,7 = 0,3."},
+{q:"Dua dadu dilempar bersamaan. Peluang jumlah kedua mata dadu sama dengan 8 adalah ...",o:["1/6","5/36","1/9","7/36","1/12"],k:1,e:"Jumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2), ada 5 titik. n(S) = 36. P = 5/36."},
+{q:"Dua dadu dilempar bersamaan. Peluang jumlah kedua mata dadu adalah 5 <b>atau</b> 10 adalah ...",o:["1/9","1/6","5/36","7/36","1/4"],k:3,e:"Jumlah 5: (1,4), (2,3), (3,2), (4,1), ada 4 titik. Jumlah 10: (4,6), (5,5), (6,4), ada 3 titik. Saling lepas, jadi P = 4/36 + 3/36 = 7/36."},
+{q:"Dua dadu dilempar bersamaan. Peluang jumlah kedua mata dadu <b>genap</b> atau kedua mata dadu <b>sama</b> adalah ...",o:["1/2","2/3","7/12","1/3","5/12"],k:0,e:"Jumlah genap: 18 titik (genap+genap = 9, ganjil+ganjil = 9). Kedua mata sama: 6 titik, dan semuanya berjumlah genap, jadi irisannya 6 titik. n(A ∪ B) = 18 + 6 − 6 = 18. P = 18/36 = 1/2."},
+{q:"Tiga koin dilempar bersamaan. Peluang muncul <b>paling sedikit satu Angka</b> adalah ...",o:["1/8","3/4","7/8","1/2","3/8"],k:2,e:"Kebalikan dari “paling sedikit satu Angka” adalah “semuanya Gambar” (GGG) dengan peluang 1/8. Jadi P = 1 − 1/8 = 7/8."},
+{q:"Dari satu set kartu bridge diambil satu kartu. Peluang terambil kartu berwarna merah <b>atau</b> kartu bergambar (J, Q, K) adalah ...",o:["5/13","8/13","9/13","6/13","19/26"],k:1,e:"Merah: 26 kartu; bergambar: 12 kartu; merah sekaligus bergambar: 6 kartu (J, Q, K Hati dan Wajik). P = (26 + 12 − 6)/52 = 32/52 = 8/13."},
+{q:"Setiap siswa melakukan tepat satu dari tiga hal saat istirahat: membawa bekal, membeli di kantin, atau jajan di luar sekolah. Jika peluang siswa membawa bekal 0,45 dan membeli di kantin 0,40, peluang siswa jajan di luar sekolah adalah ...",o:["0,05","0,10","0,25","0,55","0,15"],k:4,e:"Ketiga kejadian saling lepas dan mencakup semua kemungkinan, sehingga jumlah peluangnya 1. P(luar sekolah) = 1 − 0,45 − 0,40 = 0,15."},
+{q:"Dari 40 siswa, 22 siswa ikut Pramuka, 18 siswa ikut PMR, dan 8 siswa ikut keduanya. Seorang siswa dipilih acak. Peluang siswa tersebut <b>tidak</b> mengikuti Pramuka maupun PMR adalah ...",o:["4/5","1/10","3/10","1/5","2/5"],k:3,e:"n(Pramuka ∪ PMR) = 22 + 18 − 8 = 32. Yang tidak ikut keduanya = 40 − 32 = 8. P = 8/40 = 1/5."}
+];
+const HARD=[
+{q:"Sebuah koin dan sebuah dadu dilempar bersamaan. Peluang muncul Angka pada koin <b>dan</b> mata dadu prima adalah ...",o:["1/12","1/6","1/3","1/2","1/4"],k:4,e:"Kedua kejadian saling bebas. P(Angka) = 1/2. Mata prima {2, 3, 5}, sehingga P(prima) = 3/6 = 1/2. P(keduanya) = 1/2 × 1/2 = 1/4."},
+{q:"Peluang Dina lulus tes masuk adalah 0,8 dan peluang Raka lulus tes yang sama adalah 0,7. Keduanya mengerjakan secara bebas. Peluang <b>tepat satu</b> dari mereka yang lulus adalah ...",o:["0,24","0,38","0,56","0,94","0,14"],k:1,e:"Hanya Dina yang lulus: 0,8 × 0,3 = 0,24. Hanya Raka yang lulus: 0,2 × 0,7 = 0,14. Tepat satu lulus: 0,24 + 0,14 = 0,38."},
+{q:"Kotak berisi 4 bola merah dan 6 bola putih. Dua bola diambil satu per satu <b>dengan pengembalian</b>. Peluang kedua bola berbeda warna adalah ...",o:["6/25","2/5","12/25","13/25","24/25"],k:2,e:"Merah lalu putih: 4/10 × 6/10 = 24/100. Putih lalu merah: 6/10 × 4/10 = 24/100. Jumlah = 48/100 = 12/25."},
+{q:"Kotak berisi 5 bola merah dan 3 bola biru. Dua bola diambil satu per satu <b>tanpa pengembalian</b>. Peluang keduanya berwarna merah adalah ...",o:["5/14","25/64","5/16","1/2","3/7"],k:0,e:"Bola pertama merah: 5/8. Sisa 7 bola dengan 4 merah, jadi P(merah ke-2 | merah ke-1) = 4/7. P = 5/8 × 4/7 = 20/56 = 5/14."},
+{q:"Dari survei diketahui 50% siswa memiliki sepeda, 40% memiliki skateboard, dan 30% memiliki keduanya. Jika seorang siswa dipilih dan ternyata memiliki skateboard, peluang ia juga memiliki sepeda adalah ...",o:["0,30","0,50","0,60","0,75","0,80"],k:3,e:"P(Sepeda | Skateboard) = P(Sepeda ∩ Skateboard) / P(Skateboard) = 0,30 / 0,40 = 0,75."},
+{q:"Dua dadu dilempar bersamaan. Jika diketahui jumlah kedua mata dadu adalah 8, peluang kedua mata dadu <b>kembar</b> (sama) adalah ...",o:["1/6","1/36","1/5","5/36","1/4"],k:2,e:"Syarat jumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2), ada 5 titik. Yang kembar hanya (4,4). Jadi P = 1/5."},
+{q:"Dua kartu diambil satu per satu tanpa pengembalian dari satu set kartu bridge (52 kartu). Jika kartu pertama adalah As, peluang kartu kedua juga As adalah ...",o:["1/13","1/17","4/51","3/52","1/221"],k:1,e:"Setelah satu As terambil, tersisa 51 kartu dengan 3 As. P = 3/51 = 1/17."},
+{q:"Kotak I berisi 3 bola merah dan 2 bola putih. Kotak II berisi 4 bola merah dan 1 bola putih. Sebuah kotak dipilih acak (masing-masing peluangnya 1/2), lalu satu bola diambil dari kotak itu. Peluang terambil bola merah adalah ...",o:["7/10","3/5","4/5","1/2","7/20"],k:0,e:"P(merah) = P(I)·P(merah | I) + P(II)·P(merah | II) = 1/2 × 3/5 + 1/2 × 4/5 = 3/10 + 4/10 = 7/10."},
+{q:"Tiga pemanah A, B, dan C menembak sasaran secara bebas. Peluang mengenai sasaran masing-masing 1/2, 2/3, dan 3/4. Peluang <b>paling sedikit satu</b> pemanah mengenai sasaran adalah ...",o:["1/4","1/24","5/6","11/12","23/24"],k:4,e:"Gunakan komplemen: ketiganya meleset = 1/2 × 1/3 × 1/4 = 1/24. Jadi P = 1 − 1/24 = 23/24."},
+{q:"Kelas XII-A terdiri dari 24 siswi dan 16 siswa. Sebanyak 15 siswi dan 6 siswa berkacamata. Satu siswa dipilih acak dan ternyata berkacamata. Peluang yang terpilih adalah siswi adalah ...",o:["3/8","5/7","5/8","2/7","3/5"],k:1,e:"Total yang berkacamata = 15 + 6 = 21. P(siswi | berkacamata) = 15/21 = 5/7."},
+{q:"Empat koin dilempar bersamaan. Peluang muncul <b>paling sedikit tiga Angka</b> adalah ...",o:["1/16","1/4","3/8","5/16","11/16"],k:3,e:"n(S) = 2⁴ = 16. Tepat 3 Angka: 4 cara. Tepat 4 Angka: 1 cara. Kedua kejadian saling lepas, jadi P = (4 + 1)/16 = 5/16."},
+{q:"Peluang hari hujan adalah 0,3. Jika hujan, peluang Budi terlambat ke sekolah adalah 0,6; jika tidak hujan, peluangnya 0,1. Pada suatu hari Budi terlambat. Peluang hari itu hujan adalah ...",o:["0,72","0,18","0,60","0,30","0,25"],k:0,e:"P(terlambat) = 0,3 × 0,6 + 0,7 × 0,1 = 0,18 + 0,07 = 0,25. P(hujan | terlambat) = 0,18 / 0,25 = 0,72."},
+{q:"Kejadian A dan B saling bebas dengan P(A) = 0,4 dan P(A ∪ B) = 0,7. Nilai P(B) adalah ...",o:["0,3","0,4","0,5","0,6","0,7"],k:2,e:"Saling bebas: P(A ∩ B) = 0,4 · P(B). P(A ∪ B) = P(A) + P(B) − P(A ∩ B), maka 0,7 = 0,4 + P(B) − 0,4·P(B), sehingga 0,3 = 0,6·P(B) dan P(B) = 0,5."},
+{q:"Dari satu set kartu bridge diambil satu kartu. Jika diketahui kartu yang terambil berwarna merah, peluang kartu tersebut adalah As adalah ...",o:["1/26","2/13","1/4","1/2","1/13"],k:4,e:"Kartu merah ada 26, di antaranya 2 As (Hati dan Wajik). P(As | merah) = 2/26 = 1/13. Nilainya sama dengan P(As) = 4/52, artinya “merah” dan “As” saling bebas."},
+{q:"Kotak A berisi 4 bola merah dan 2 bola putih. Kotak B berisi 3 bola merah dan 2 bola putih. Dari setiap kotak diambil satu bola. Peluang kedua bola yang terambil berwarna sama adalah ...",o:["7/15","2/5","3/5","8/15","11/15"],k:3,e:"Merah-merah: 4/6 × 3/5 = 12/30. Putih-putih: 2/6 × 2/5 = 4/30. Total = 16/30 = 8/15."}
+];
+const BOSS=[
+{q:"Dua dadu dilempar bersamaan. Peluang jumlah kedua mata dadu <b>lebih dari atau sama dengan 10</b> <b>atau</b> kedua mata dadu <b>sama</b> adalah ...",o:["1/3","2/9","1/6","5/18","7/18"],k:3,e:"A (jumlah ≥ 10): (4,6), (5,5), (6,4), (5,6), (6,5), (6,6), ada 6 titik. B (kembar): 6 titik. A ∩ B: (5,5) dan (6,6), ada 2 titik. n(A ∪ B) = 6 + 6 − 2 = 10. P = 10/36 = 5/18."},
+{q:"Dua dadu dilempar bersamaan. Diketahui jumlah kedua mata dadu <b>kurang dari 6</b>. Peluang paling sedikit satu dadu menunjukkan mata 1 adalah ...",o:["7/10","3/5","1/2","11/36","2/5"],k:0,e:"Jumlah < 6: jumlah 2 (1 cara), 3 (2 cara), 4 (3 cara), 5 (4 cara), total 10 titik. Yang memuat mata 1: (1,1), (1,2), (2,1), (1,3), (3,1), (1,4), (4,1), ada 7 titik. P = 7/10."},
+{q:"Mesin A menghasilkan 60% produk pabrik dan mesin B menghasilkan 40%. Produk cacat dari mesin A sebesar 2% dan dari mesin B sebesar 5%. Satu produk diambil acak dan ternyata cacat. Peluang produk itu berasal dari mesin B adalah ...",o:["3/8","2/5","1/2","3/5","5/8"],k:4,e:"P(cacat) = 0,6 × 0,02 + 0,4 × 0,05 = 0,012 + 0,020 = 0,032. P(B | cacat) = 0,020 / 0,032 = 0,625 = 5/8."},
+{q:"Sebuah kantong berisi 5 bola merah, 4 bola kuning, dan 3 bola hijau. Dua bola diambil <b>sekaligus</b> secara acak. Peluang kedua bola berbeda warna adalah ...",o:["19/66","31/66","47/66","23/33","2/3"],k:2,e:"n(S) = C(12,2) = 66. Sewarna: C(5,2) + C(4,2) + C(3,2) = 10 + 6 + 3 = 19. Berbeda warna = 1 − 19/66 = 47/66."},
+{q:"Tiga siswa A, B, dan C mengerjakan sebuah soal secara bebas dengan peluang menjawab benar berturut-turut 0,8; 0,7; dan 0,5. Jika diketahui <b>tepat dua</b> siswa menjawab benar, peluang bahwa C yang menjawab salah adalah ...",o:["0,28","28/47","0,5","19/47","12/47"],k:1,e:"Tepat dua benar: A dan B (C salah) = 0,8 × 0,7 × 0,5 = 0,28; A dan C (B salah) = 0,8 × 0,3 × 0,5 = 0,12; B dan C (A salah) = 0,2 × 0,7 × 0,5 = 0,07. Total = 0,47. P(C salah | tepat dua) = 0,28 / 0,47 = 28/47."}
+];
+const LV=[
+ {key:"easy",page:5,title:"EASY LEVEL: PLAYGROUND CHALLENGE",nm:"Easy",pts:10,bonus:0,emoji:"🛝",ch:"bloop",topic:"Konsep dasar peluang, ruang sampel, titik sampel, dan peluang kejadian sederhana.",qs:EASY},
+ {key:"med",page:6,title:"MEDIUM LEVEL: CAFETERIA CHAOS",nm:"Medium",pts:20,bonus:0,emoji:"🍕",ch:"pip",topic:"Peluang komplemen, kejadian saling lepas, kejadian tidak saling lepas, dan kejadian majemuk sederhana.",qs:MED},
+ {key:"hard",page:7,title:TOWN.toUpperCase()+" MYSTERY (HARD LEVEL)",nm:"Hard",pts:30,bonus:0,emoji:"🕵️",ch:"mimi",topic:"Kejadian saling bebas, peluang bersyarat, kombinasi konsep, dan soal cerita bertahap.",qs:HARD},
+ {key:"boss",page:8,title:"FINAL BOSS: THE ULTIMATE PROBABILITY",nm:"Final Boss",pts:50,bonus:10,emoji:"👑",ch:"lila",topic:"Campuran seluruh materi peluang. Teliti dan analitis! Setiap jawaban benar mendapat BONUS +10 poin.",qs:BOSS}
+];
+LV.forEach(l=>l.qs.forEach((q,i)=>{q.id=l.key+i;q.lv=l;q.n=i}));
+const ALLQ=LV.flatMap(l=>l.qs);
+const TOTAL=ALLQ.length;
+const PN=["Welcome","Mission","Math Class","Smart Corner","Easy","Medium","Hard","Final Boss","Scoreboard","Congrats"];
+const TIERS=[
+ {min:0,max:250,name:TOWN+" Beginner",msg:"Awal yang bagus! Baca lagi materinya, lalu coba main lagi ya."},
+ {min:251,max:500,name:"Probability Explorer",msg:"Keren! Kamu sudah mulai menguasai peluang. Sedikit lagi!"},
+ {min:501,max:750,name:"Math Genius",msg:"Hebat sekali! Pemahaman peluangmu sudah sangat kuat."},
+ {min:751,max:99999,name:TOWN+" Math Master",msg:"LUAR BIASA! Kamu penguasa peluang sejati!"}
+];
+const GOOD=["Yeay, benar sekali!","Mantap! Otak encer!","Kamu keren banget!","Tepat sasaran!","Wow, jago banget!","Betul! Lanjutkan!"];
+const BAD=["Ups, belum tepat.","Tenang, ini bagian dari belajar!","Hampir! Simak pembahasannya ya.","Tidak apa-apa, coba pahami caranya."];
+
+/* ===== STATE ===== */
+const S={page:1,qi:0,maxPage:1,ex:0,exStep:{},ans:{}};
+const $=s=>document.querySelector(s);
+const app=$("#app");
+function correctCount(l){return l.qs.filter(q=>S.ans[q.id]===q.k).length}
+function answeredCount(l){return l.qs.filter(q=>S.ans[q.id]!==undefined).length}
+function score(){return LV.reduce((s,l)=>s+correctCount(l)*(l.pts+l.bonus),0)}
+function totalCorrect(){return LV.reduce((s,l)=>s+correctCount(l),0)}
+function totalAnswered(){return LV.reduce((s,l)=>s+answeredCount(l),0)}
+function tierOf(sc){return TIERS.find(t=>sc>=t.min&&sc<=t.max)}
+const L="ABCDE";
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+
+/* ===== KARAKTER ORISINAL (SVG) ===== */
+const INK="#2F2A57";
+function eyes(x1,x2,y,r,m){const dy=m==="sad"?2:0,px=m==="think"?2:0;
+ let s=`<circle cx="${x1}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x2}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${x1+px}" cy="${y+dy}" r="${r/2.2}" fill="${INK}"/><circle cx="${x2+px}" cy="${y+dy}" r="${r/2.2}" fill="${INK}"/>`;
+ if(m==="sad")s+=`<path d="M${x1-r} ${y-r+3} L${x1+r} ${y-r-3} M${x2-r} ${y-r-3} L${x2+r} ${y-r+3}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+ return s}
+function mouth(cx,y,m){
+ if(m==="sad")return `<path d="M${cx-12} ${y+8} Q${cx} ${y-6} ${cx+12} ${y+8}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(m==="wow")return `<ellipse cx="${cx}" cy="${y+5}" rx="7" ry="9" fill="${INK}"/>`;
+ if(m==="cheer"||m==="happy")return `<path d="M${cx-15} ${y-2} Q${cx} ${y+22} ${cx+15} ${y-2} Z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+ return `<path d="M${cx-10} ${y} Q${cx} ${y+8} ${cx+10} ${y}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`}
+function arms(m,y){const up=m==="cheer";
+ return `<path d="${up?`M22 ${y} L6 ${y-26} M98 ${y} L114 ${y-26}`:`M22 ${y+6} L8 ${y+20} M98 ${y+6} L112 ${y+20}`}" stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"/>`}
+function cheeks(x1,x2,y){return `<circle cx="${x1}" cy="${y}" r="6" fill="#FFB9D6" opacity=".8"/><circle cx="${x2}" cy="${y}" r="6" fill="#FFB9D6" opacity=".8"/>`}
+function svg(w,inner){return `<svg class="ch" width="${w}" viewBox="0 0 120 130" role="img" aria-hidden="true">${inner}</svg>`}
+const CH={
+ bloop(m,w){return svg(w,`${arms(m,78)}<ellipse cx="44" cy="120" rx="14" ry="7" fill="#8ED3F7" stroke="${INK}" stroke-width="4"/><ellipse cx="76" cy="120" rx="14" ry="7" fill="#8ED3F7" stroke="${INK}" stroke-width="4"/><path d="M60 14C80 14 102 42 102 74C102 100 84 116 60 116C36 116 18 100 18 74C18 42 40 14 60 14Z" fill="#8ED3F7" stroke="${INK}" stroke-width="4"/><path d="M60 14Q50 2 64 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${cheeks(30,90,84)}${eyes(46,74,64,11,m)}${mouth(60,86,m)}`)},
+ pip(m,w,acc){return svg(w,`<path d="M52 114L48 126M68 114L72 126" stroke="#E89A3C" stroke-width="5" stroke-linecap="round"/><ellipse cx="18" cy="${m==="cheer"?62:80}" rx="11" ry="17" fill="#FFE680" stroke="${INK}" stroke-width="4" transform="rotate(${m==="cheer"?-30:12} 18 80)"/><ellipse cx="102" cy="${m==="cheer"?62:80}" rx="11" ry="17" fill="#FFE680" stroke="${INK}" stroke-width="4" transform="rotate(${m==="cheer"?30:-12} 102 80)"/><circle cx="60" cy="74" r="42" fill="#FFE680" stroke="${INK}" stroke-width="4"/><path d="M52 32Q50 20 56 16M60 32Q60 18 66 14M68 32Q72 22 78 22" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${cheeks(30,90,86)}${eyes(46,74,66,10,m)}<path d="M50 80L70 80L60 94Z" fill="#FFA94D" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>${m==="sad"?"":""}${acc==="cap"?`<path d="M26 40L60 24L94 40L60 56Z" fill="${INK}"/><path d="M94 40L94 58" stroke="${INK}" stroke-width="3"/><circle cx="94" cy="60" r="4" fill="#FFB9D6" stroke="${INK}" stroke-width="2"/>`:""}`)},
+ mimi(m,w){const c=[[38,78,24],[62,64,28],[86,78,24],[62,86,26]];
+  return svg(w,`${c.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#FFB9D6" stroke="${INK}" stroke-width="8"/>`).join("")}${c.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#FFB9D6"/>`).join("")}<path d="M62 34L44 24L44 44ZM62 34L80 24L80 44Z" fill="#CDBBF5" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="62" cy="34" r="5" fill="#CDBBF5" stroke="${INK}" stroke-width="3"/><path d="M40 108L36 120M84 108L88 120" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${m==="cheer"?`<path d="M14 66L2 44M110 66L122 44" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:""}${cheeks(34,90,90)}${eyes(48,76,72,9,m)}${mouth(62,92,m)}`)},
+ lila(m,w){return svg(w,`${arms(m,84)}<ellipse cx="60" cy="78" rx="32" ry="42" fill="#CDBBF5" stroke="${INK}" stroke-width="4"/><g>${[[42,36,14],[60,26,16],[78,36,14]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#FFF7E3" stroke="${INK}" stroke-width="8"/>`).join("")}${[[42,36,14],[60,26,16],[78,36,14]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="#FFF7E3"/>`).join("")}</g><circle cx="76" cy="26" r="7" fill="#FFB9D6" stroke="${INK}" stroke-width="3"/><circle cx="76" cy="26" r="2.5" fill="#FFE680"/><path d="M44 118L42 128M76 118L78 128" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${cheeks(36,84,84)}${eyes(48,72,66,9,m)}${mouth(60,86,m)}`)},
+ roti(m,w){return svg(w,`${arms(m,86)}<ellipse cx="60" cy="86" rx="42" ry="34" fill="#FFF7E3" stroke="${INK}" stroke-width="4"/><path d="M28 56Q60 14 92 56Z" fill="#8ED3F7" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M22 58L100 58" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${eyes(46,74,72,10,m)}<path d="M42 88Q52 80 60 88Q68 80 78 88Q68 96 60 92Q52 96 42 88Z" fill="${INK}"/><path d="M60 114L44 106L44 122ZM60 114L76 106L76 122Z" fill="#FFB9D6" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`)}
+};
+const ch=(n,m="happy",w=120,acc)=>CH[n](m,w,acc);
+function star(sz,c="#FFE680"){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 2L15 9L22 9.5L16.5 14L18.5 21.5L12 17.5L5.5 21.5L7.5 14L2 9.5L9 9Z" fill="${c}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
+function cloud(sz){return `<svg width="${sz}" height="${sz*.6}" viewBox="0 0 100 60"><path d="M22 52A16 16 0 0 1 20 22A22 22 0 0 1 62 14A18 18 0 0 1 80 30A14 14 0 0 1 78 52Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></svg>`}
+function dice(sz){const d=[[30,30],[70,30],[30,50],[70,50],[30,70],[70,70]];return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="18" fill="#fff" stroke="${INK}" stroke-width="5"/>${d.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${INK}"/>`).join("")}</svg>`}
+function coin(sz,t="A"){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FFE680" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="62" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="36" fill="${INK}">${t}</text></svg>`}
+function card(sz){return `<svg width="${sz}" height="${sz*1.3}" viewBox="0 0 70 92"><rect x="4" y="4" width="62" height="84" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/><text x="14" y="28" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="${INK}">A</text><path d="M35 66C20 54 24 40 35 48C46 40 50 54 35 66Z" fill="#FFB9D6" stroke="${INK}" stroke-width="3"/></svg>`}
+(function mkDecor(){const d=$("#decor");const items=[[cloud(120),6,8],[cloud(90),70,4],[cloud(110),84,38],[cloud(80),10,62],[star(34),88,12],[star(26,"#FFB9D6"),4,34],[star(30,"#CDBBF5"),92,60],[star(24),20,86],[dice(46),78,80],[coin(42),46,92],[card(34),3,78],[star(22,"#fff"),55,6]];
+ d.innerHTML=items.map((it,i)=>`<div class="d" style="left:${it[1]}%;top:${it[2]}%;animation-delay:-${i*.9}s;animation-duration:${8+i%4}s">${it[0]}</div>`).join("")})();
+
+/* ===== HALAMAN ===== */
+function p1(){return `<section class="card hero">
+<span class="ribbon">Petualangan Matematika Kelas XII</span>
+<h1 class="title">THE AMAZING WORLD OF<br>PROBABILITY!</h1>
+<div class="bubble">“Think Smart, Play Lucky!”</div>
+<div class="stage"><div class="float">${ch("bloop","cheer",190)}</div><div class="float" style="animation-delay:-1.2s">${ch("pip","happy",170)}</div></div>
+<div class="idt"><b>Nama</b><span>Fiaunilla Maghfira</span><b>Kelas</b><span>XII</span><b>Mata Pelajaran</b><span>Matematika</span><b>Materi</b><span>Peluang Kejadian Majemuk</span></div>
+<p class="sub">Selamat datang di ${TOWN}! Kota yang lucu, ceria, dan penuh kejutan acak.</p>
+<button class="btn big" data-act="next">▶ START GAME</button></section>`}
+
+function p2(){return `<span class="tag">PAGE 2</span><h2 class="ph">YOUR MISSION</h2><p class="sub">Baca misimu dulu sebelum berpetualang di ${TOWN}!</p>
+<div class="grid">
+<section class="card sky"><h3>🎯 Tujuan Pembelajaran</h3><ul class="chk"><li>Memahami konsep dasar peluang.</li><li>Menentukan ruang sampel dan titik sampel.</li><li>Menghitung peluang suatu kejadian.</li><li>Memahami peluang kejadian majemuk.</li><li>Menyelesaikan soal peluang dalam kehidupan sehari-hari.</li></ul></section>
+<section class="card pk"><h3>🏅 Kompetensi yang Dicapai</h3><ul class="chk"><li>Menjelaskan ruang sampel, titik sampel, dan kejadian dari suatu percobaan.</li><li>Menghitung peluang kejadian, komplemen, saling lepas, dan tidak saling lepas.</li><li>Menentukan peluang kejadian saling bebas dan peluang bersyarat.</li><li>Memecahkan masalah kontekstual yang melibatkan beberapa langkah perhitungan.</li></ul></section>
+<section class="card lv"><h3>🎮 Petunjuk Bermain</h3><ol class="st"><li>Baca materi di kelas Prof. Pip (Page 3) dan contoh soal di Page 4.</li><li>Selesaikan 4 level: Easy, Medium, Hard, lalu Final Boss.</li><li>Klik salah satu jawaban A sampai E.</li><li>Lihat feedback dan pembahasan, lalu klik NEXT.</li><li>Di akhir, lihat skor, predikat, kunci jawaban, dan pembahasan semua soal.</li></ol></section>
+<section class="card bt"><h3>📜 Aturan Permainan</h3><ul class="chk"><li>Setiap soal punya 5 pilihan (A–E) dan satu jawaban benar.</li><li>Jawaban langsung terkunci setelah dipilih, tidak bisa diganti.</li><li>Kamu harus menjawab dulu sebelum menekan NEXT.</li><li>Tombol BACK hanya untuk meninjau soal sebelumnya.</li><li>Kunci jawaban baru terbuka setelah permainan selesai.</li><li>Total ada ${TOTAL} soal: 15 Easy, 15 Medium, 15 Hard, 5 Final Boss.</li></ul></section>
+</div>
+<section class="card"><h3>⭐ Sistem Penilaian dan Poin</h3>
+<table><tr><th>Level</th><th>Soal</th><th>Poin / benar</th></tr>${LV.map(l=>`<tr><td>${l.emoji} ${l.nm}</td><td>${l.qs.length}</td><td>${l.pts}${l.bonus?` + bonus ${l.bonus} = <b>${l.pts+l.bonus}</b>`:""}</td></tr>`).join("")}</table>
+<p class="sub" style="margin-top:10px">Skor maksimal: ${LV.reduce((s,l)=>s+l.qs.length*(l.pts+l.bonus),0)} poin.</p>
+<h3 style="margin:10px 0">🏆 Achievement</h3><div class="ladder">${TIERS.map(t=>`<div><b>${t.name}</b><span>${t.max>9999?t.min+" poin ke atas":t.min===0?"0–"+t.max+" poin":t.min+"–"+t.max+" poin"}</span></div>`).join("")}</div>
+<div class="stage">${ch("lila","happy",110)}${ch("mimi","happy",110)}</div></section>`}
+
+function topic(n,title,body){return `<details class="tp" open><summary><span class="num">${n}</span>${title}</summary><div class="tpb">${body}</div></details>`}
+function p3(){
+ const T=[
+ ["Pengertian Peluang",`<p><b>Peluang</b> adalah ukuran seberapa mungkin suatu kejadian terjadi. Nilainya selalu antara 0 dan 1.</p><div class="fm">0 ≤ P(A) ≤ 1</div><p>P(A) = 0 berarti <b>mustahil</b>, P(A) = 1 berarti <b>pasti</b> terjadi.</p><div class="ex">Peluang muncul Angka pada satu koin = ${F(1,2)}. Peluang muncul mata dadu 7 pada satu dadu = 0 (mustahil).</div>`],
+ ["Ruang Sampel dan Titik Sampel",`<p><b>Ruang sampel (S)</b> adalah himpunan semua hasil yang mungkin dari suatu percobaan. Setiap anggotanya disebut <b>titik sampel</b>. Banyak anggotanya ditulis n(S). <b>Kejadian</b> adalah himpunan bagian dari S.</p><div class="fm">A ⊆ S &nbsp;dan&nbsp; n(S) = banyak titik sampel</div><div class="ex">Satu dadu: S = {1, 2, 3, 4, 5, 6}, n(S) = 6. Dua koin: S = {AA, AG, GA, GG}, n(S) = 4. Dua dadu: n(S) = 6 × 6 = 36.</div>`],
+ ["Peluang Suatu Kejadian",`<p>Jika semua titik sampel punya kesempatan yang sama, peluang kejadian A adalah perbandingan banyak hasil yang diinginkan dengan semua hasil yang mungkin.</p><div class="fm">P(A) = ${F("n(A)","n(S)")}</div><div class="ex">Satu dadu, A = mata dadu genap = {2, 4, 6}. P(A) = ${F(3,6)} = ${F(1,2)}.</div>`],
+ ["Peluang Komplemen",`<p>Komplemen A (ditulis A<sup>c</sup>) adalah kejadian “bukan A”. Jumlah peluang A dan komplemennya selalu 1. Rumus ini sangat berguna untuk kata kunci <i>“paling sedikit”</i>.</p><div class="fm">P(A<sup>c</sup>) = 1 − P(A)</div><div class="ex">Peluang mata dadu 6 = ${F(1,6)}. Peluang <i>bukan</i> 6 = 1 − ${F(1,6)} = ${F(5,6)}.</div>`],
+ ["Kejadian Saling Lepas",`<p>Dua kejadian <b>saling lepas</b> jika tidak mungkin terjadi bersamaan (A ∩ B = ∅). Kata penghubungnya “<b>atau</b>”, peluangnya dijumlahkan.</p><div class="fm">P(A ∪ B) = P(A) + P(B)</div><div class="ex">Satu dadu, muncul mata 1 atau mata 6: ${F(1,6)} + ${F(1,6)} = ${F(1,3)}.</div>`],
+ ["Kejadian Tidak Saling Lepas",`<p>Dua kejadian <b>tidak saling lepas</b> jika bisa terjadi bersamaan (A ∩ B ≠ ∅). Irisannya terhitung dua kali, jadi harus dikurangkan.</p><div class="fm">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div><div class="ex">Satu dadu, A = mata ≤ 3 = {1, 2, 3}, B = genap = {2, 4, 6}, A ∩ B = {2}. P(A ∪ B) = ${F(3,6)} + ${F(3,6)} − ${F(1,6)} = ${F(5,6)}.</div>`],
+ ["Kejadian Saling Bebas",`<p>Dua kejadian <b>saling bebas</b> jika terjadinya yang satu tidak memengaruhi peluang yang lain (misalnya pelemparan dua koin, atau pengambilan <i>dengan pengembalian</i>). Kata penghubungnya “<b>dan</b>”, peluangnya dikalikan.</p><div class="fm">P(A ∩ B) = P(A) × P(B)</div><div class="ex">Dua koin: Angka di koin pertama <b>dan</b> Gambar di koin kedua = ${F(1,2)} × ${F(1,2)} = ${F(1,4)}.</div><div class="note">⚠️ Jangan tertukar: <b>saling lepas</b> = tidak bisa terjadi bersama (irisan kosong), <b>saling bebas</b> = tidak saling memengaruhi (peluang dikalikan).</div>`],
+ ["Peluang Bersyarat",`<p>Peluang A terjadi <b>jika diketahui</b> B sudah terjadi (P(B) &gt; 0). Ruang sampelnya “mengecil” menjadi B. Pada pengambilan <i>tanpa pengembalian</i>, peluang langkah berikutnya berubah.</p><div class="fm">P(A | B) = ${F("P(A ∩ B)","P(B)")} &nbsp;&nbsp;atau&nbsp;&nbsp; P(A ∩ B) = P(B) × P(A | B)</div><div class="ex">Kantong: 3 bola merah, 2 bola biru. Ambil dua bola berurutan tanpa pengembalian. P(keduanya merah) = ${F(3,5)} × ${F(2,4)} = ${F(3,10)}.</div><div class="note">💡 <b>Diagram pohon &amp; peluang total:</b> jika ada beberapa “jalur” (misalnya memilih kotak I atau II), jumlahkan peluang tiap jalur: P(B) = P(A<sub>1</sub>)·P(B | A<sub>1</sub>) + P(A<sub>2</sub>)·P(B | A<sub>2</sub>).</div>`]
+ ];
+ return `<span class="tag">PAGE 3</span><div class="lvh"><div class="tx"><h2 class="ph">PROF. PIP'S MATH CLASS</h2><p class="sub">Materi Peluang Kejadian Majemuk dengan bahasa sederhana. Klik judul untuk membuka atau menutup.</p></div><div class="float">${ch("pip","happy",120,"cap")}</div></div>
+ ${T.map((t,i)=>topic(i+1,t[0],t[1])).join("")}
+ <section class="card bt"><h3>🧠 Ringkasan Cepat</h3><ul class="chk"><li>“<b>atau</b>” → jumlahkan (kurangi irisan jika tidak saling lepas).</li><li>“<b>dan</b>” → kalikan (saling bebas), atau pakai P(B)·P(A | B) jika bersyarat.</li><li>“<b>paling sedikit</b>” / “<b>bukan</b>” → pakai komplemen.</li><li>“<b>jika diketahui</b>” → peluang bersyarat.</li></ul></section>`}
+
+const EXS=[
+ {t:"🎲 Pelemparan Dadu",q:"Dua dadu dilempar bersamaan. Berapa peluang jumlah kedua mata dadu sama dengan 9?",s:["Tentukan banyak titik sampel. Tiap dadu punya 6 hasil, sehingga n(S) = 6 × 6 = 36.","Cari pasangan mata dadu yang jumlahnya 9: (3,6), (4,5), (5,4), (6,3).","Hitung banyaknya hasil yang diinginkan: n(A) = 4.",`Gunakan rumus P(A) = ${F("n(A)","n(S)")} = ${F(4,36)} = ${F(1,9)}.`],a:`Jadi peluangnya adalah ${F(1,9)}.`},
+ {t:"🪙 Pelemparan Koin",q:"Tiga koin dilempar bersamaan. Berapa peluang muncul tepat dua Angka?",s:["Banyak titik sampel: n(S) = 2 × 2 × 2 = 8.","Tulis ruang sampel: {AAA, AAG, AGA, AGG, GAA, GAG, GGA, GGG}.","Hasil dengan tepat dua Angka: AAG, AGA, GAA, jadi n(A) = 3.",`P(A) = ${F(3,8)}.`],a:`Jadi peluangnya adalah ${F(3,8)}.`},
+ {t:"🃏 Pengambilan Kartu",q:"Satu kartu diambil dari satu set kartu bridge (52 kartu). Berapa peluang terambil kartu merah atau kartu As?",s:["Kartu merah dan As bisa terjadi bersamaan (As Hati dan As Wajik), jadi kejadiannya <b>tidak saling lepas</b>.",`P(merah) = ${F(26,52)}, P(As) = ${F(4,52)}, P(merah ∩ As) = ${F(2,52)}.`,`Gunakan P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${F(26,52)} + ${F(4,52)} − ${F(2,52)} = ${F(28,52)}.`,`Sederhanakan: ${F(28,52)} = ${F(7,13)}.`],a:`Jadi peluangnya adalah ${F(7,13)}.`},
+ {t:"🔴 Bola Berwarna",q:"Kotak berisi 6 bola merah, 4 bola putih, dan 2 bola hijau. Dua bola diambil sekaligus. Berapa peluang keduanya merah?",s:["Total bola = 6 + 4 + 2 = 12. Mengambil dua bola sekaligus berarti memakai kombinasi.","n(S) = C(12,2) = (12 × 11)/2 = 66.","n(A) = C(6,2) = (6 × 5)/2 = 15 (memilih 2 dari 6 bola merah).",`P(A) = ${F(15,66)} = ${F(5,22)}.`],a:`Jadi peluangnya adalah ${F(5,22)}.`},
+ {t:"📖 Soal Cerita",q:"Peluang Nina lulus seleksi 0,7 dan peluang Oka lulus seleksi 0,6. Keduanya mengikuti seleksi secara bebas. Berapa peluang (a) keduanya lulus, (b) tidak ada yang lulus, (c) paling sedikit satu lulus?",s:["Karena saling bebas, peluang “dan” dikalikan.","(a) P(keduanya lulus) = 0,7 × 0,6 = 0,42.","(b) P(Nina tidak lulus) = 1 − 0,7 = 0,3 dan P(Oka tidak lulus) = 1 − 0,6 = 0,4. P(tidak ada yang lulus) = 0,3 × 0,4 = 0,12.","(c) “Paling sedikit satu lulus” adalah komplemen dari “tidak ada yang lulus”: 1 − 0,12 = 0,88."],a:"Jawaban: (a) 0,42; (b) 0,12; (c) 0,88."},
+ {t:"🔍 Peluang Bersyarat",q:"Dua dadu dilempar bersamaan. Jika diketahui jumlah kedua mata dadu 7, berapa peluang salah satu dadu menunjukkan mata 3?",s:["Syarat: jumlah 7. Hasilnya (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), ada 6 titik. Inilah ruang sampel yang baru.","Dari 6 titik itu, yang memuat mata 3 adalah (3,4) dan (4,3), ada 2 titik.",`P(A | B) = ${F(2,6)} = ${F(1,3)}.`],a:`Jadi peluangnya adalah ${F(1,3)}.`}
+];
+function p4(){const e=EXS[S.ex],r=S.exStep[S.ex]||0;
+ return `<span class="tag">PAGE 4</span><div class="lvh"><div class="tx"><h2 class="ph">MIMI'S SMART CORNER</h2><p class="sub">Contoh soal dan pembahasan bertahap. Klik “Langkah berikutnya” untuk membuka satu per satu.</p></div><div class="float">${ch("mimi","think",120)}</div></div>
+ <div class="chips">${EXS.map((x,i)=>`<button class="chip ${i===S.ex?"on":""}" data-act="ex" data-i="${i}">${x.t}</button>`).join("")}</div>
+ <section class="card"><h3>${e.t}</h3><p>${e.q}</p>
+ ${e.s.slice(0,r).map((s,i)=>`<div class="step"><b class="n">Langkah ${i+1}</b>${s}</div>`).join("")}
+ ${r>=e.s.length?`<div class="ans">✅ ${e.a}</div>`:""}
+ <div class="row" style="justify-content:flex-start">${r<e.s.length?`<button class="btn sk" data-act="exnext">👉 Langkah berikutnya</button><button class="btn pk" data-act="exall">Tampilkan semua</button>`:`<button class="btn lv" data-act="exreset">↺ Ulangi contoh</button>`}</div></section>
+ <p class="sub">Siap uji kemampuanmu? Tekan <b>NEXT</b> untuk memulai level pertama.</p>`}
+
+function mark(q,i,done){if(!done)return "";if(i===q.k)return "✅";if(S.ans[q.id]===i)return "❌";return ""}
+function pq(){const l=LV[S.page-5],q=l.qs[S.qi],a=S.ans[q.id],done=a!==undefined,ok=a===q.k,pts=l.pts+l.bonus;
+ const fb=done?(ok?`<div class="fb ok" role="status" aria-live="polite">${ch("bloop","cheer",84)}<div class="tx"><h3>🎉 ${GOOD[(S.qi+l.page)%GOOD.length]}</h3><div>+${l.pts} poin${l.bonus?` + <b>BONUS ${l.bonus}</b> = +${pts}!`:"!"}</div><div class="why"><b>Pembahasan:</b> ${q.e}</div></div></div>`:`<div class="fb no" role="status" aria-live="polite">${ch("pip","sad",84)}<div class="tx"><h3>😵 ${BAD[(S.qi+l.page)%BAD.length]}</h3><div>Jawaban yang benar: <b>${L[q.k]}. ${q.o[q.k]}</b></div><div class="why"><b>Pembahasan:</b> ${q.e}</div></div></div>`):"";
+ return `<span class="tag">PAGE ${l.page}</span><section class="card ${l.key==="boss"?"bt":l.key==="hard"?"lv":l.key==="med"?"pk":"sky"}"><div class="lvh"><div class="float">${ch(l.ch,"happy",86,l.ch==="pip"?"cap":undefined)}</div><div class="tx"><h2>${l.emoji} ${l.title}</h2><p class="sub" style="margin:4px 0 0">${l.topic}</p></div><span class="tag">${pts} poin / benar</span></div></section>
+ <section class="card"><div class="qmeta"><span>Soal ${S.qi+1} dari ${l.qs.length}</span><span>Benar level ini: ${correctCount(l)}/${answeredCount(l)}</span></div><div class="lbar" role="progressbar"><i style="width:${answeredCount(l)/l.qs.length*100}%"></i></div>
+ <div class="qgrid"><div class="qt"><div class="qtext">${q.q}</div></div><div class="qo"><div class="opts" role="group" aria-label="Pilihan jawaban">${q.o.map((t,i)=>`<button class="opt ${done?"locked "+(i===q.k?"right":i===a?"wrong":""):""}" data-act="ans" data-i="${i}"><span class="let">${L[i]}</span><span class="otx">${t}</span><span class="mk" aria-hidden="true">${mark(q,i,done)}</span></button>`).join("")}</div></div>${done?`<div class="qf">${fb}</div>`:""}</div></section>`}
+
+function p9(){const sc=score(),c=totalCorrect(),w=totalAnswered()-c,pc=Math.round(c/TOTAL*100),t=tierOf(sc);
+ return `<span class="tag">PAGE 9</span><section class="card score"><h2 class="ph">SCOREBOARD</h2><div class="stage">${ch("pip",sc>250?"cheer":"happy",130)}<div class="float">${ch("bloop","cheer",150)}</div>${ch("mimi",sc>250?"cheer":"happy",130)}</div>
+ <div class="sub">Total Skor</div><div class="scn">${sc}</div>
+ <div style="margin:14px 0"><span class="badge">🏆 ${t.name}</span><p>${t.msg}</p></div>
+ <div class="tiles"><div class="tile g">✅ Benar<b>${c}</b></div><div class="tile r">❌ Salah<b>${w}</b></div><div class="tile y">📊 Keberhasilan<b>${pc}%</b></div><div class="tile p">📝 Total Soal<b>${TOTAL}</b></div></div>
+ <table style="text-align:left"><tr><th>Level</th><th>Benar</th><th>Poin</th></tr>${LV.map(l=>`<tr><td>${l.emoji} ${l.nm}</td><td>${correctCount(l)}/${l.qs.length}</td><td>${correctCount(l)*(l.pts+l.bonus)}</td></tr>`).join("")}</table>
+ <h3 style="margin:16px 0 8px">Tangga Achievement</h3><div class="ladder">${TIERS.map(x=>`<div class="${x===t?"me":""}"><b>${x===t?"👉 ":""}${x.name}</b><span>${x.max>9999?x.min+"+ poin":x.min+"–"+x.max+" poin"}</span></div>`).join("")}</div>
+ <div class="row"><button class="btn lv" data-act="restart">🔄 RESTART</button></div></section>`}
+
+function p10(){const sc=score(),c=totalCorrect(),pc=Math.round(c/TOTAL*100),t=tierOf(sc);
+ const rv=LV.map(l=>`<h3 style="margin:18px 0 8px">${l.emoji} ${l.nm}</h3>${l.qs.map((q,i)=>{const a=S.ans[q.id],ok=a===q.k;return `<details class="rv"><summary><b>#${i+1}</b><span>Kunci: <b>${L[q.k]}</b></span><span class="${ok?"ok-t":"no-t"}">${ok?"✅ Benar":"❌ Salah"}${a!==undefined?" (jawabanmu: "+L[a]+")":""}</span></summary><div class="in"><p>${q.q}</p><ul class="ol">${q.o.map((o,j)=>`<li>${j===q.k?"✅":j===a?"❌":"▫️"} <b>${L[j]}.</b> ${o}</li>`).join("")}</ul><div class="step"><b>Pembahasan:</b> ${q.e}</div></div></details>`}).join("")}`).join("");
+ return `<span class="tag">PAGE 10</span><section class="card hero"><h2 class="title" style="font-size:clamp(2.2rem,10vw,4.4rem)">CONGRATULATIONS!</h2>
+ <div class="stage">${["lila","roti","bloop","pip","mimi"].map((n,i)=>`<div class="float" style="animation-delay:-${i*.5}s">${ch(n,"cheer",110)}</div>`).join("")}</div>
+ <p>Selamat, <b>Fiaunilla Maghfira</b>! Kamu sudah menyelesaikan petualangan di ${TOWN}.</p>
+ <div class="tiles"><div class="tile y">⭐ Skor Akhir<b>${sc}</b></div><div class="tile g">✅ Benar<b>${c}/${TOTAL}</b></div><div class="tile p">📊 Persentase<b>${pc}%</b></div></div>
+ <span class="badge">🏆 ${t.name}</span><p>${t.msg}</p>
+ <div class="row"><button class="btn big" data-act="restart">🔄 MAIN LAGI (RESTART)</button></div></section>
+ <section class="card"><h2 class="ph" style="font-size:1.8rem">🔑 Kunci Jawaban &amp; Pembahasan</h2><p class="sub">Klik tiap soal untuk melihat pembahasan lengkap.</p>${rv}<div class="row"><button class="btn lv" data-act="restart">🔄 RESTART</button></div></section>`}
+
+/* ===== RENDER & NAVIGASI ===== */
+function isQ(){return S.page>=5&&S.page<=8}
+function curQ(){return LV[S.page-5].qs[S.qi]}
+function canNext(){if(S.page===10)return false;if(isQ())return S.ans[curQ().id]!==undefined;return true}
+function render(){
+ app.innerHTML=[p1,p2,p3,p4,pq,pq,pq,pq,p9,p10][S.page-1]();
+ const sc=score();$("#hScore").textContent="⭐ "+sc;$("#hOk").textContent="✅ "+totalCorrect()+"/"+TOTAL;
+ $("#gbi").style.width=(totalAnswered()/TOTAL*100)+"%";$("#gb").setAttribute("aria-valuenow",totalAnswered());
+ $("#steps").innerHTML=PN.map((n,i)=>{const p=i+1;return `<button data-p="${p}" title="${n}" class="${p===S.page?"cur":p<S.maxPage?"done":""}" ${p>S.maxPage?"disabled":""} aria-label="Halaman ${p}: ${n}">${p}</button>`}).join("");
+ const cur=$("#steps .cur");if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
+ const b=$("#bBack"),n=$("#bNext");
+ b.style.visibility=S.page===1?"hidden":"visible";
+ n.style.visibility=S.page===10?"hidden":"visible";n.disabled=!canNext();
+ let lab="NEXT ➜";
+ if(S.page===1)lab="START ▶";else if(isQ()&&S.qi===curLen()-1)lab=S.page===8?"LIHAT HASIL 🏆":"LEVEL BERIKUTNYA ➜";else if(S.page===9)lab="KUNCI JAWABAN ➜";
+ n.textContent=lab;
+ $("#bMid").textContent=isQ()?`${LV[S.page-5].nm}: soal ${S.qi+1}/${curLen()}`:"Page "+S.page+" · "+PN[S.page-1];
+ window.scrollTo({top:0,behavior:"auto"});
+}
+function curLen(){return LV[S.page-5].qs.length}
+function goNext(){if(!canNext())return;
+ if(isQ()&&S.qi<curLen()-1)S.qi++;
+ else{S.page++;S.qi=0;S.maxPage=Math.max(S.maxPage,S.page);if(S.page===10)burst(40)}
+ render()}
+function goBack(){if(S.page===1)return;
+ if(isQ()&&S.qi>0)S.qi--;
+ else{S.page--;S.qi=isQ()?curLen()-1:0}
+ render()}
+function jump(p){if(p>S.maxPage)return;S.page=p;S.qi=0;
+ if(isQ()){const l=LV[p-5];const f=l.qs.findIndex(q=>S.ans[q.id]===undefined);S.qi=f<0?0:f}
+ render()}
+function answer(i){if(!isQ())return;const q=curQ();if(S.ans[q.id]!==undefined)return;S.ans[q.id]=i;
+ render();window.scrollTo({top:0});
+ const fb=app.querySelector(".fb");if(fb)fb.scrollIntoView({block:"center",behavior:"smooth"});
+ sfx(i===q.k);
+ if(i===q.k){burst(18);const p=$("#hScore");p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump")}}
+function restart(){S.page=1;S.qi=0;S.maxPage=1;S.ex=0;S.exStep={};S.ans={};render()}
+function burst(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=["#FFE680","#FFB9D6","#CDBBF5","#8ED3F7"];
+ for(let i=0;i<n;i++){const s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"vw";s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.animationDelay=Math.random()*.5+"s";s.innerHTML=star(14+Math.random()*16,c[i%4]);document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+
+app.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;
+ if(a==="next")goNext();
+ else if(a==="ans")answer(+t.dataset.i);
+ else if(a==="restart")restart();
+ else if(a==="ex"){S.ex=+t.dataset.i;render()}
+ else if(a==="exnext"){S.exStep[S.ex]=(S.exStep[S.ex]||0)+1;keepScroll()}
+ else if(a==="exall"){S.exStep[S.ex]=EXS[S.ex].s.length;keepScroll()}
+ else if(a==="exreset"){S.exStep[S.ex]=0;render()}});
+function keepScroll(){const y=window.scrollY;render();window.scrollTo({top:y,behavior:"auto"})}
+$("#bNext").addEventListener("click",goNext);
+$("#bBack").addEventListener("click",goBack);
+$("#steps").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)jump(+b.dataset.p)});
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(isQ()&&"abcde".includes(k)&&k.length===1)answer("abcde".indexOf(k));
+ else if(e.key==="ArrowRight")goNext();else if(e.key==="ArrowLeft")goBack()});
+/* ===== MUSIK & EFEK SUARA (sintesis Web Audio, lagu orisinal) ===== */
+const AU={ctx:null,on:false,timer:null,step:0,next:0,asked:false};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const MEL=[
+ [76,0,79,0,76,0,74,72, 74,0,76,0,72,0,0,0],
+ [72,0,76,0,81,0,79,76, 76,0,72,0,69,0,0,0],
+ [77,0,81,0,77,0,76,74, 72,0,74,0,77,0,0,0],
+ [74,0,79,0,83,0,81,79, 77,0,76,0,74,0,72,0]];
+const ROOT=[48,45,41,43];
+function auInit(){
+ if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+  try{AU.ctx=new C()}catch(e){return false}
+  AU.master=AU.ctx.createGain();AU.master.gain.value=.35;AU.master.connect(AU.ctx.destination);
+  const n=AU.ctx.sampleRate*.2,b=AU.ctx.createBuffer(1,n,AU.ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.noise=b}
+ if(AU.ctx.state==="suspended")AU.ctx.resume();return true}
+function tone(f,t,d,type,v,dest){const o=AU.ctx.createOscillator(),g=AU.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(dest||AU.master);o.start(t);o.stop(t+d+.03)}
+function hit(t,d,v,hp){const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain(),f=AU.ctx.createBiquadFilter();s.buffer=AU.noise;f.type="highpass";f.frequency.value=hp;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(AU.master);s.start(t);s.stop(t+d+.02)}
+function kick(t){const o=AU.ctx.createOscillator(),g=AU.ctx.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+ g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(AU.master);o.start(t);o.stop(t+.2)}
+function playStep(s,t){const bar=(s>>4)&3,st=s&15,sp=.096;
+ const m=MEL[bar][st];if(m)tone(hz(m),t,sp*1.8,"square",.16);
+ if(st%4===0)tone(hz(ROOT[bar]),t,sp*3,"triangle",.5);
+ else if(st%4===2)tone(hz(ROOT[bar]+12),t,sp*1.5,"triangle",.35);
+ if(st===0||st===8||st===10)kick(t);
+ if(st===4||st===12)hit(t,.09,.35,1500);
+ if(st%2===1)hit(t,.03,.12,7000);
+ if(st%4===0&&bar%2===1&&st>0)tone(hz(ROOT[bar]+24),t,.05,"square",.05)}
+function sched(){if(!AU.on)return;const sp=.096;
+ while(AU.next<AU.ctx.currentTime+.2){playStep(AU.step,AU.next);AU.next+=sp;AU.step=(AU.step+1)%64}}
+function musicOn(){if(!auInit())return;AU.on=true;AU.next=AU.ctx.currentTime+.08;clearInterval(AU.timer);AU.timer=setInterval(sched,30);setMus()}
+function musicOff(){AU.on=false;clearInterval(AU.timer);setMus()}
+function setMus(){const b=$("#hMus");b.textContent=AU.on?"🎵 Musik":"🔇 Musik";b.setAttribute("aria-pressed",AU.on?"true":"false")}
+function sfx(ok){if(!AU.on||!auInit())return;const t=AU.ctx.currentTime+.02;
+ if(ok)[72,76,79,84].forEach((m,i)=>tone(hz(m+12),t+i*.07,.18,"square",.2));
+ else{tone(hz(67),t,.18,"sawtooth",.18);tone(hz(62),t+.14,.3,"sawtooth",.18)}}
+$("#hMus").addEventListener("click",e=>{e.stopPropagation();AU.asked=true;AU.on?musicOff():musicOn()});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hMus"))return;if(!AU.asked){AU.asked=true;musicOn()}},true);
+document.addEventListener("visibilitychange",()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});
+render();
+</script>
+</body>
+</html>
